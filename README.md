@@ -262,6 +262,20 @@ new BreakerConfig(
 The pipeline never turns a context exception into a success instead: a
 half-open probe that ran out of the caller's budget would close the circuit.
 
+### Metrics and logs
+
+The pipeline has no observer of its own; every layer reports through its hooks,
+set where you build that layer:
+
+| Event | Hook |
+|---|---|
+| A slot was taken or refused, and how long the wait was | `SharedBulkhead(onAccepted:, onRejected:)` |
+| An attempt failed and is repeated; attempts ran out | `Retry::onRetry()`, `Retry::onExhausted()`, or `withLogger()` |
+| The circuit changed state | `CircuitBreaker(observer:)` with a `CircuitObserver` |
+| A call was refused by an open circuit | `Pipeline::onRejected()` — count it and return the same exception |
+
+[`examples/03-metrics.php`](examples/03-metrics.php) counts all of them.
+
 ### Public API
 
 | Type | Description |

@@ -8,6 +8,7 @@
         "summary": "build/infection-summary.log"
     },
     "testFramework": "testo",
+    "testFrameworkOptions": "--suite=Unit",
     "minMsi": 96,
     "mutators": {
         "@default": true,
