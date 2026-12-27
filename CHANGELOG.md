@@ -5,8 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## 1.0.0 — 2026-12-27
 
+No API change since 0.3.2: this release starts the SemVer promise.
+
+- **Changed:** requires `rasuvaeff/context` ^1.0, `rasuvaeff/retry` ^1.8 and
+  `rasuvaeff/bulkhead` ^1.5, the first releases that install with it.
 - Docs: how to collect metrics from the hooks of the layers, with
   `examples/03-metrics.php`.
 - CI proves on a real Redis that the slot and the half-open probe of a killed
