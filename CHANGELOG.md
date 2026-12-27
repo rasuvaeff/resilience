@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+- Docs: how to collect metrics from the hooks of the layers, with
+  `examples/03-metrics.php`.
+- CI proves on a real Redis that the slot and the half-open probe of a killed
+  process come back through their leases.
+
 ## 0.3.2 — 2026-11-22
 
 - **Changed:** PHP 8.6 is supported: the `php` constraint is widened to

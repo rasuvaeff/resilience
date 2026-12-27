@@ -82,8 +82,10 @@ monorepo-root mount needed. `composer.lock` is gitignored (library).
   `ContextCancelledException` is an ordinary exception.
 - Tests use the real in-memory implementations of the leaves
   (`InMemoryStorage`, `InMemoryBulkheadStore`, `FakeClock`, `FakeSleeper`) —
-  not mocks. No `tests/Integration/`: the pipeline does no I/O; the leaves'
-  own suites cover their backends.
+  not mocks. The leaves' own suites cover their backends; `tests/Integration/`
+  holds only what needs the whole pipeline on a shared store (a process killed
+  inside the callback). It runs with `REDIS_HOST` set and ext-redis, in the
+  coverage job of CI.
 - Code: `declare(strict_types=1)`, `final readonly class`, `#[\Override]`,
   explicit types.
 - `examples/` is part of the public contract: keep scripts runnable
