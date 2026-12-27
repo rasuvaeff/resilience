@@ -38,8 +38,8 @@ Resilience-pipeline для PHP: композирует [`rasuvaeff/retry`](https
 ## Требования
 
 - PHP 8.3 – 8.6
-- `rasuvaeff/retry` ^1.3, `rasuvaeff/circuit-breaker` ^1.3,
-  `rasuvaeff/bulkhead` ^1.3, `rasuvaeff/duration` ^1.1 (ставятся
+- `rasuvaeff/retry` ^1.8, `rasuvaeff/circuit-breaker` ^1.3,
+  `rasuvaeff/bulkhead` ^1.5, `rasuvaeff/context` ^1.0, `rasuvaeff/duration` ^1.1 (ставятся
   автоматически)
 
 ## Установка
